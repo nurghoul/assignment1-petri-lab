@@ -32,13 +32,13 @@ Class diagram:
 
 ## 4. Questions
 
-**Why there is no setter for species, energy and generation?**
+**Why is there no setter for species, energy and generation?**
 
-Species is `final`, a microbe can not change its species, E.coli is always E.coli. Energy should change only because of what happens with the microbe: it goes up with `eat()`, down with `live()` and it is cut in half in `divide()`. If there was `setEnergy()`, anybody could just put 100 and the microbe will divide forever, and all the rules of the simulation will not work. Generation is the same, it is 1 for a new microbe and only `divide()` makes it bigger, so nobody from outside should change it.
+Species is `final`, a microbe cannot change its species, E.coli is always E.coli. Energy should change only because of what happens with the microbe: it goes up with `eat()`, down with `live()` and it is cut in half in `divide()`. If there was `setEnergy()`, anybody could just put 100 and the microbe would divide forever, and all the rules of the simulation will not work. Generation is the same, it is 1 for a new microbe and only `divide()` makes it bigger, so nobody from outside should change it.
 
 **Why does tick() save `before`?**
 
-Because `count` changes during the tick. When a daughter is added, `count` becomes bigger. If the loop uses `count`, it will also go to the new daughters in the same tick. Yes, a new daughter has energy 50 or less and can not divide anyway, but it still should not call `live()` in the tick when it was born, because then it loses energy one more time. Also the code should follow the rule "new microbes start from the next tick" and not depend on luck with numbers. With `before` the loop only goes over the microbes that were in the dish when the tick started.
+Because `count` changes during the tick. The `live()` loop runs first, and no daughter is added yet, so it is not a problem there. But in the `divide()` loop every new daughter goes in with `add()` and `count` becomes bigger. If this loop used `count`, it would also reach the new daughters in the same tick. Yes, a new daughter has energy 50 or less and cannot divide anyway, so today nothing bad happens. But then the code would work only because of luck with numbers, and the rule is that new microbes start from the next tick. With `before` both loops only go over the microbes that were in the dish when the tick started.
 
 **One bug I met**
 
